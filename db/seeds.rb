@@ -7,3 +7,18 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+puts 'Deleting articles...'
+Article.destroy_all
+
+puts 'Creating articles...'
+10.times do
+  article = Article.create!(
+    title: Faker::TvShows::TheITCrowd.quote,
+    body: Faker::Markdown.sandwich(sentences: 6, repeat: 3),
+    status: :draft
+  )
+  puts "#{article.title} created!"
+end
+
+puts 'Done.'
