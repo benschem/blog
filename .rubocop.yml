@@ -37,3 +37,6 @@ Style/Documentation:
   Exclude:
     - "**/application_*.rb"
     - "config/application.rb"
+    - "app/controllers/*_controller.rb"
+    - "db/*/*"
+    - app/helpers/*_helper.rb
