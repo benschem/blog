@@ -95,3 +95,6 @@ group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem 'web-console'
 end
+
+# Markdown forrmatting [https://github.com/vmg/redcarpet]
+gem "redcarpet", "~> 3.6"

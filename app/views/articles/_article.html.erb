@@ -6,7 +6,7 @@
 
   <p>
     <strong>Body:</strong>
-    <%= article.body %>
+    <%= markdown_to_html(article.body) %>
   </p>
 
   <p>
