@@ -1,0 +1,67 @@
+:root {
+  --btn-padding: 0.5em;
+  --btn-rounding: var(--rounded-md);
+}
+
+button {
+  max-width: fit-content;
+  display: block;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent; /* no outline on press on mobile */
+  white-space: nowrap;
+}
+
+button *:hover {
+  cursor: pointer;
+}
+
+.btn-new {
+  background-color: var(--btn-new-color);
+  color: var(--btn-new-text-color);
+  padding: var(--btn-padding);
+  border-radius: var(--btn-rounding);
+}
+
+.btn-new:hover,
+.btn-new:focus {
+  transition: 250ms;
+  background-color: var(--btn-new-hover-color);
+}
+
+.btn-edit {
+  background-color: var(--btn-edit-color);
+  color: var(--btn-edit-text-color);
+  padding: var(--btn-padding);
+  border-radius: var(--btn-rounding);
+}
+
+.btn-edit:hover,
+.btn-edit:focus {
+  transition: 250ms;
+  background-color: var(--btn-edit-hover-color);
+}
+
+.btn-delete {
+  background-color: var(--btn-delete-color);
+  color: var(--btn-delete-text-color);
+  padding: var(--btn-padding);
+  border-radius: var(--btn-rounding);
+}
+
+.btn-delete:hover,
+.btn-delete:focus {
+  transition: 250ms;
+  background-color: var(--btn-delete-hover-color);
+}
+
+.buttons {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}

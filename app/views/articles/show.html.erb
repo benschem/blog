@@ -1,10 +1,13 @@
-<p style="color: green"><%= notice %></p>
+<div class="article-show">
+  <p style="color: green"><%= notice %></p>
 
-<%= render @article %>
+  <div class="controls">
+    <%= link_to "Back to articles", articles_path %>
+    <div class="buttons">
+      <%= button_to "Edit article", edit_article_path(@article), class: "btn-edit" %>
+      <%= button_to "Delete article", @article, method: :delete, class: "btn-delete" %>
+    </div>
+  </div>
 
-<div>
-  <%= link_to "Edit this article", edit_article_path(@article) %> |
-  <%= link_to "Back to articles", articles_path %>
-
-  <%= button_to "Destroy this article", @article, method: :delete %>
+  <%= render @article %>
 </div>

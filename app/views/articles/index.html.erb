@@ -1,16 +1,14 @@
-<p style="color: green"><%= notice %></p>
+<div class="articles-index">
+  <p style="color: green"><%= notice %></p>
 
-<% content_for :title, "Articles" %>
+  <% content_for :title, "Articles" %>
 
-<h1>Articles</h1>
+  <%= button_to "New article", new_article_path, class: "btn-new" %>
+  <h1>Articles</h1>
 
-<div id="articles">
-  <% @articles.each do |article| %>
-    <%= render article %>
-    <p>
-      <%= link_to "Show this article", article %>
-    </p>
-  <% end %>
+  <div id="articles" class="article-previews">
+    <% @articles.each do |article| %>
+      <%= render "preview", article: article %>
+    <% end %>
+  </div>
 </div>
-
-<%= link_to "New article", new_article_path %>

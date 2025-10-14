@@ -13,12 +13,19 @@ Article.destroy_all
 
 puts 'Creating articles...'
 10.times do
-  article = Article.create!(
+  article = Article.new(
     title: Faker::TvShows::TheITCrowd.quote,
-    body: Faker::Markdown.sandwich(sentences: 6, repeat: 3),
-    status: :draft
+    body: Faker::Markdown.sandwich(sentences: 26, repeat: 3),
+    status: [:draft, :published].sample
   )
-  puts "#{article.title} created!"
+  article.published_at = rand(2.years).seconds.ago if article.published?
+  begin
+    article.save!
+  rescue ActiveRecord::RecordInvalid
+    puts 'Amending duplicate title...'
+    article.title += "z"
+  end
+  puts "Created: #{article.title}"
 end
 
 puts 'Done.'

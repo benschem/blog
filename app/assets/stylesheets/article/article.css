@@ -1,0 +1,49 @@
+.article {
+  margin: 0 auto;
+  padding: 2rem;
+  max-width: 60ch;
+}
+
+.article-date {
+  color: var(--date-color);
+}
+
+.article h1 {
+  color: var(--heading-color);
+}
+
+.article-author {
+  color: var(--date-color);
+  margin-block-start: 1em;
+  margin-block-end: 2em;
+}
+
+.article-status {
+  display: block;
+  max-width: max-content;
+  padding: 0.1rem 0.5rem;
+  border: 1px solid var(--draft-pill-color);
+  border-radius: 25px;
+  background-color: var(--draft-pill-color);
+  color: var(--draft-pill-text-color);
+}
+
+.article-body {
+  color: var(--body-color);
+}
+
+.date-and-status {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block-start: 4rem;
+  margin-block-end: 1em;
+}
+
+.date-and-status .article-date {
+  margin-block-start: 2rem;
+}
+
+.date-and-status .article-status {
+  align-self: start;
+}
