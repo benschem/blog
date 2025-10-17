@@ -2,6 +2,8 @@
 
 # A blog post
 class Article < ApplicationRecord
+  EXCERPT_LENGTH = 200
+
   enum :status, { draft: 0, published: 1 }, default: :draft
 
   validates :title, presence: true, uniqueness: true
@@ -9,6 +11,6 @@ class Article < ApplicationRecord
   validates :status, presence: true
 
   def excerpt
-    ActionView::Base.full_sanitizer.sanitize(body).truncate(200)
+    body.truncate(EXCERPT_LENGTH)
   end
 end

@@ -4,7 +4,7 @@
   <div class="controls">
     <%= link_to "Back to articles", articles_path %>
     <div class="buttons">
-      <%= button_to "Edit article", edit_article_path(@article), class: "btn-edit" %>
+      <%= button_to "Edit article", edit_article_path(@article), class: "btn-edit", turbo: false %>
       <%= button_to "Delete article", @article, method: :delete, class: "btn-delete" %>
     </div>
   </div>

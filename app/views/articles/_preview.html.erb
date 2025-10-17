@@ -1,20 +1,14 @@
 <%= link_to article, class: "preview" do %>
   <div id="<%= dom_id article %>">
-    <div class="date-and-status">
-      <% if article.published_at.present? %>
-        <p class="article-date">
-          <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
-        </p>
-      <% else %>
-        <p class="article-date">
-          <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
-        </p>
-      <% end %>
-
-      <div class="article-status">
-        <%= article.status.capitalize %>
-      </div>
-    </div>
+    <% if article.published_at.present? %>
+      <p class="article-date">
+        <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
+      </p>
+    <% else %>
+      <p class="article-date">
+        <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
+      </p>
+    <% end %>
 
     <h2>
       <%= article.title.truncate(90) %>
