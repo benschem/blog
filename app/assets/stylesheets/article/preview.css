@@ -4,6 +4,7 @@
   padding: 2rem;
   background-color: var(--background);
   background-image: url("/nnnoise.svg");
+  border-radius: var(--rounded-md);
 }
 
 .preview a {

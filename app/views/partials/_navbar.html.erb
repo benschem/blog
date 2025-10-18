@@ -16,9 +16,11 @@
         <li>Contribute</li>
       <% end %>
       <li>
-        <button class="btn">
-          Sign in
-        </button>
+        <% if authenticated? %>
+          <%= button_to "Sign Out", session_path, method: :delete, class: "btn"  %>
+        <% else %>
+          <%= button_to "Sign In", new_session_path, class: "btn" %>
+        <% end %>
       </li>
     </ul>
   </div>

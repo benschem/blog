@@ -29,4 +29,5 @@
   background-image: url("/nnnoise.svg");
   max-width: 80ch;
   background-color: var(--background);
+  border-radius: var(--rounded-md);
 }

@@ -1,15 +1,15 @@
 :root {
   /* Color theme */
-  --primary: #36cdfa;
+  --primary: #00a5e0;
   --secondary: #17b890;
-  --background: ##f1f8fa;
-  --surface: #f7f7ff;
+  --background: #dbebf2;
+  --surface: #f4f8fb;
   --error: #f2545b;
   --on-primary: #0d1821;
   --on-secondary: #0d1821;
   --on-background: #0d1821;
   --on-surface: #0d1821;
-  --on-error: #f7f7ff;
+  --on-error: #f4f8fb;
 
   /* Shadows */
   --shadow-color: 220 3% 15%;
@@ -27,7 +27,7 @@
     0 20px 20px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
     0 40px 40px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 7%));
 
-  --rounded-md: 0.375rem;
+  --rounded-md: 1rem;
   --rounded-full: calc(infinity * 1px);
 }
 @media (prefers-color-scheme: dark) {

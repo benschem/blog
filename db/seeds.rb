@@ -28,4 +28,11 @@ puts 'Creating articles...'
   puts "Created: #{article.title}"
 end
 
+puts 'Deleting users...'
+User.destroy_all
+
+puts 'Creating user...'
+user = User.create!(email_address: 'benschembri@gmail.com', password: '123456')
+puts "Created: #{user.email_address}"
+
 puts 'Done.'
