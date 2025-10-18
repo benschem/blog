@@ -31,13 +31,13 @@
   font-weight: 700;
   font-size: 1.4rem;
   z-index: 2;
-  text-shadow: -1px 1px 0px rgba(255, 255, 255, 1);
+  text-shadow: -1px 1px 0px rgba(0, 0, 0, 1);
 }
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
   .navbar .logo p {
-    text-shadow: -1px 1px 0px rgba(0, 0, 0, 1);
+    text-shadow: -1px 1px 0px rgba(255, 255, 255, 1);
   }
-}
+} */
 
 .navbar ul {
   z-index: 2;

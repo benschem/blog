@@ -1,6 +1,27 @@
 .article-show {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
   justify-content: center;
+}
+
+.article-contents {
+  padding: 1rem;
+  max-height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary);
+}
+
+.article-contents ul {
+  list-style-type: disc;
+  margin-inline-start: 1rem;
+}
+
+.article-contents a:visited {
+  color: var(--secondary);
 }
 
 .article-bg {

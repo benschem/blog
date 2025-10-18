@@ -6,3 +6,100 @@
   margin-block-start: 4em;
   margin-block-end: 4em;
 }
+
+.article h2 + * {
+  margin-block-start: 2em;
+}
+
+.article h3 + * {
+  margin-block-start: 2em;
+}
+
+.article h4 + * {
+  margin-block-start: 2em;
+}
+
+.article p + * {
+  margin-block-start: 2em;
+}
+
+.article pre + * {
+  margin-block-start: 2em;
+}
+
+.article ul {
+  list-style-type: disc;
+  margin-inline-start: 1rem;
+  margin-block-end: 2em;
+}
+
+.article ol {
+  list-style-type: decimal;
+  margin-inline: 1rem;
+  margin-block-end: 2em;
+}
+
+.article li {
+  color: var(--on-background);
+  font-family: "PT Sans" !important;
+  font-size: 1.2rem;
+  filter: brightness(80%);
+  cursor: default;
+}
+
+.info-box {
+  margin-block: 2rem;
+  padding: 2rem;
+  background-color: var(--primary);
+}
+
+.info-box strong,
+.info-box h4 {
+  margin-inline: 1rem;
+  display: block;
+  font-size: 1.2rem;
+  margin-block-end: 1em;
+  color: var(--on-primary) !important;
+}
+.info-box h4 {
+  margin-block: unset;
+}
+
+.info-box strong::before,
+.info-box h4::before {
+  font-size: 1.2rem;
+  content: "💡 ";
+}
+
+.info-box h4 {
+  margin-block: unset;
+}
+
+.info-box p {
+  color: var(--on-primary) !important;
+}
+
+.warning-box {
+  margin-block: 2rem;
+  padding: 2rem;
+  background-color: var(--error);
+}
+
+.warning-box strong,
+.warning-box h4 {
+  margin-inline: 1rem;
+  display: block;
+  font-size: 1.2rem;
+  margin-block-end: 1em;
+  color: var(--on-error) !important;
+}
+
+.warning-box strong::before,
+h4::before {
+  font-size: 1.2rem;
+  content: "⚠️ ";
+}
+
+.warning-box p {
+  color: var(--on-error) !important;
+}
