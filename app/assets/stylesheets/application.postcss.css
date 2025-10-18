@@ -1,4 +1,6 @@
 /* Entry point for your PostCSS build */
-@import "./reset"
-@import "./variables"
+@import "./reset";
+@import "./variables";
+@import "./fonts";
+@import "./global";
 /* Autoimport plugin loads everything else in alphabetical order next */

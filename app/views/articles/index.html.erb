@@ -1,14 +1,19 @@
-<div class="articles-index">
-  <p style="color: green"><%= notice %></p>
+<% content_for :title, "Articles" %>
 
-  <% content_for :title, "Articles" %>
-
-  <%= button_to "New article", new_article_path, class: "btn-new", data: { turbo: false } %>
-  <h1>Articles</h1>
-
-  <div id="articles" class="article-previews">
+<div class="side-by-side">
+  <section class="side-title">
+    <div>
+      <h1>Lorem ipsum dolor sit <span>amet consectetur</span> adipisicing elit!</h1>
+      <p>
+        Lorem ipsum dolor sit amet consectetur adipisicing elit. Officiis eligendi fugit, rerum et autem voluptatibus ipsa, sequi ipsam omnis nam reprehenderit, odio ex minima repudiandae. Architecto eligendi ea odit provident?
+        Optio nemo expedita quis eaque quae deleniti. Quas, doloremque molestias? Nemo sapiente deserunt obcaecati mollitia in exercitationem facilis!
+        Velit libero culpa pariatur eligendi illo praesentium recusandae odit impedit asperiores.
+      </p>
+    </div>
+  </section>
+  <section id="articles" class="article-previews">
     <% @articles.each do |article| %>
       <%= render "preview", article: article %>
     <% end %>
-  </div>
+  </section>
 </div>

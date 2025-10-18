@@ -1,3 +1,11 @@
 .article-show {
-  margin: 1rem;
+  display: flex;
+  justify-content: center;
+}
+
+.article-bg {
+  margin-block-start: 4em;
+  background-image: url("/nnnoise.svg");
+  max-width: 80ch;
+  background-color: var(--background);
 }

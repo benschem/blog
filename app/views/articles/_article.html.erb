@@ -1,22 +1,21 @@
 <article id="<%= dom_id article %>", class="article">
-  <% if article.published_at.present? %>
-    <p class="article-date">
-      <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
-    </p>
-  <% else %>
-    <p class="article-date">
-      Last updated <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
-    </p>
-  <% end %>
-
   <h1>
     <%= article.title %>
   </h1>
-  <p class="article-author">
-    Ben Schembri
-  </p>
-
-
+  <header>
+    <address class="article-author">
+      <strong>By <a rel="author" href="/author/ben-schembri">Ben Schembri</a></strong>
+    </address>
+    <% if article.published_at.present? %>
+      <time class="article-date" datetime="<% article.published_at.to_s %>">
+        <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
+      </time>
+    <% else %>
+      <time class="article-date" datetime="<% article.updated_at.to_s %>">
+        Last updated <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
+      </time>
+    <% end %>
+  </header>
   <p class="article-body">
     <%= markdown_to_html(article.body) %>
   </p>

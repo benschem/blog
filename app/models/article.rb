@@ -2,7 +2,7 @@
 
 # A blog post
 class Article < ApplicationRecord
-  EXCERPT_LENGTH = 200
+  EXCERPT_LENGTH = 115
 
   enum :status, { draft: 0, published: 1 }, default: :draft
 

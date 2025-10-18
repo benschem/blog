@@ -1,25 +1,26 @@
-<%= link_to article, class: "preview" do %>
-  <div id="<%= dom_id article %>">
-    <% if article.published_at.present? %>
-      <p class="article-date">
-        <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
-      </p>
-    <% else %>
-      <p class="article-date">
-        <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
-      </p>
-    <% end %>
-
+<div class="preview">
+  <%= link_to article, id: dom_id(article) do %>
     <h2>
-      <%= article.title.truncate(90) %>
+      <%= article.title %>
     </h2>
-
-    <p class="article-author">
-      Ben Schembri
-    </p>
-
-    <p class="article-body">
-      <%= article.excerpt %>
-    </p>
-  </div>
-<% end %>
+    <header>
+  <% end %>
+  <address class="article-author">
+    <strong>By <a rel="author" href="/author/ben-schembri">Ben Schembri</a></strong>
+  </address>
+  <% if article.published_at.present? %>
+    <time class="article-date" datetime="<% article.published_at.to_s %>">
+      <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
+    </time>
+  <% else %>
+    <time class="article-date" datetime="<% article.updated_at.to_s %>">
+      Last updated <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
+    </time>
+  <% end %>
+  </header>
+  <%= link_to article, id: dom_id(article) do %>
+  <p class="article-body">
+    <%= article.excerpt %>
+  </p>
+  <% end %>
+</div>

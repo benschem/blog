@@ -1,16 +1,28 @@
-.articles-index {
-  margin: 1rem;
+.side-by-side {
+  display: flex;
+}
+
+.side-title {
+  position: sticky;
+  top: 0;
+  max-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 50%;
+  padding: 4rem;
+  border-right: thin solid var(--primary);
+}
+
+.side-title h1 {
+  margin-block-end: 1em;
 }
 
 .article-previews {
+  padding: 4rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fit);
+  gap: 4rem;
   align-items: center;
   margin-block-start: 2rem;
-}
-
-.articles-index h1 {
-  text-align: center;
-  margin-block: 2em;
 }

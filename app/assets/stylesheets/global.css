@@ -1,0 +1,84 @@
+* {
+  transition: background-color 0.3s ease;
+  transition: color 0.3s ease;
+}
+a {
+  cursor: pointer !important;
+}
+a * {
+  cursor: pointer !important;
+}
+
+body {
+  background-color: var(--surface);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--on-background);
+  font-family: "Cabin";
+  cursor: default;
+}
+
+h1 {
+  font-weight: 700;
+  font-size: 2.4rem;
+}
+
+h2 {
+  font-weight: 600;
+  font-size: 1.6rem;
+}
+
+span {
+  color: var(--primary);
+  cursor: default;
+}
+
+p {
+  color: var(--on-background);
+  font-family: "PT Sans" !important;
+  font-size: 1.2rem;
+  filter: brightness(80%);
+  cursor: default;
+}
+
+time {
+  color: var(--secondary);
+  filter: brightness(95%);
+  font-family: "Cabin";
+  font-weight: 400;
+  cursor: default;
+}
+
+address {
+  color: var(--secondary);
+  font-family: "Cabin";
+  font-style: italic;
+  font-weight: 400;
+  cursor: default;
+}
+
+a {
+  color: var(--secondary);
+  cursor: pointer;
+}
+
+a:visited {
+  color: unset;
+}
+
+@media (prefers-color-scheme: dark) {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    filter: brightness(95%);
+  }
+}
