@@ -4,7 +4,9 @@
   </h1>
   <header>
     <address class="article-author">
-      <strong>By <a rel="author" href="/author/ben-schembri">Ben Schembri</a></strong>
+      <strong>By <a rel="author" href="/author/ben-schembri">
+        <%= article.author.name %>
+      </a></strong>
     </address>
     <% if article.published_at.present? %>
       <time class="article-date" datetime="<% article.published_at.to_s %>">

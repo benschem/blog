@@ -4,6 +4,8 @@
 class Article < ApplicationRecord
   EXCERPT_LENGTH = 115
 
+  belongs_to :author, class_name: 'User', inverse_of: :articles
+
   enum :status, { draft: 0, published: 1 }, default: :draft
 
   validates :title, presence: true, uniqueness: true

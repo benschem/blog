@@ -8,6 +8,17 @@
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
 
+puts 'Deleting users...'
+User.destroy_all
+
+puts 'Creating user...'
+user = User.create!(
+  email_address: 'benschembri@gmail.com',
+  password: '123456',
+  name: 'Ben Schembri'
+)
+puts "Created: #{user.name}"
+
 puts 'Deleting articles...'
 Article.destroy_all
 
@@ -15,9 +26,10 @@ puts 'Creating articles...'
 10.times do
   article = Article.new(
     title: Faker::TvShows::TheITCrowd.quote,
-    body: Faker::Markdown.sandwich(sentences: 26, repeat: 3),
+    body: Faker::Markdown.sandwich(sentences: 26, repeat: 6),
     status: [:draft, :published].sample
   )
+  article.author = user
   article.published_at = rand(2.years).seconds.ago if article.published?
   begin
     article.save!
@@ -27,12 +39,5 @@ puts 'Creating articles...'
   end
   puts "Created: #{article.title}"
 end
-
-puts 'Deleting users...'
-User.destroy_all
-
-puts 'Creating user...'
-user = User.create!(email_address: 'benschembri@gmail.com', password: '123456')
-puts "Created: #{user.email_address}"
 
 puts 'Done.'

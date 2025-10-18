@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2025_10_18_115826) do
+ActiveRecord::Schema[8.0].define(version: 2025_10_18_131855) do
   create_table "action_text_rich_texts", force: :cascade do |t|
     t.string "name", null: false
     t.text "body"
@@ -56,6 +56,8 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_18_115826) do
     t.datetime "published_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "author_id", null: false
+    t.index ["author_id"], name: "index_articles_on_author_id"
     t.index ["title"], name: "index_articles_on_title", unique: true
   end
 
@@ -73,10 +75,12 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_18_115826) do
     t.string "password_digest", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "name", null: false
     t.index ["email_address"], name: "index_users_on_email_address", unique: true
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "articles", "users", column: "author_id"
   add_foreign_key "sessions", "users"
 end
