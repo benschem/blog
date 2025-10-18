@@ -1,5 +1,6 @@
 .side-by-side {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
 }
 
 .side-title {
@@ -9,13 +10,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  max-width: 50%;
   padding: 4rem;
   border-right: thin solid var(--primary);
 }
 
 .side-title h1 {
   margin-block-end: 1em;
+}
+
+.side-title .buttons {
+  margin-block-start: 2rem;
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  color: var(--on-secondary);
 }
 
 .article-previews {

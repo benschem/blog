@@ -6,6 +6,7 @@
 button {
   max-width: fit-content;
   display: block;
+  max-width: max-content;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent; /* no outline on press on mobile */
@@ -13,12 +14,15 @@ button {
 }
 
 .btn {
+  display: block;
+  max-width: max-content;
   font-family: "PT Sans";
   font-weight: 700;
   background-color: var(--secondary);
   color: var(--on-secondary);
   padding: var(--btn-padding);
   border-radius: var(--btn-rounding);
+  text-decoration: none;
 }
 .btn:hover,
 .btn:focus {

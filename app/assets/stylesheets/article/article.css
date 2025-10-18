@@ -114,7 +114,7 @@
 }
 
 .warning-box strong::before,
-h4::before {
+.warning-box h4::before {
   font-size: 1.2rem;
   content: "⚠️ ";
 }
