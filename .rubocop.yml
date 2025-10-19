@@ -40,3 +40,6 @@ Style/Documentation:
     - "app/controllers/*_controller.rb"
     - "db/*/*"
     - app/helpers/*_helper.rb
+
+RSpec/NestedGroups:
+  Max: 4 # default is 3
