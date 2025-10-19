@@ -7,6 +7,17 @@
   border-radius: var(--rounded-md);
   /* border: 1px solid var(--primary); */
   box-shadow: var(--shadow-lg);
+  transition: all 0.25s ease-out;
+}
+
+.preview:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-xl);
+}
+
+.preview:active {
+  transform: translateY(1px);
+  box-shadow: var(--shadow-lg);
 }
 
 .preview a {

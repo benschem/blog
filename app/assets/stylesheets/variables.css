@@ -12,6 +12,7 @@
   --on-error: #f4f8fb;
 
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-xl: 0 12px 27px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
 
   --rounded-md: 1rem;
   --rounded-full: calc(infinity * 1px);
@@ -19,6 +20,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.9), 0 4px 6px -4px rgb(0 0 0 / 0.9);
+    --shadow-xl: 0 12px 27px -5px rgb(0 0 0 / 0.9), 0 8px 10px -6px rgb(0 0 0 / 0.9);
     --primary: #00a5e0;
     --secondary: #17b890;
     --surface: #0c151d;
