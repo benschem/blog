@@ -19,11 +19,19 @@ RSpec.describe '/articles', type: :request do
   # Article. As you add validations to Article, be sure to
   # adjust the attributes here as well.
   let(:valid_attributes) do
-    skip('Add a hash of attributes valid for your model')
+    {
+      title: Faker::Lorem.sentence(word_count: 7).capitalize,
+      body: Faker::Lorem.paragraphs(number: 8, supplemental: true).join("\n\n"),
+      author: build(:user)
+    }
   end
 
   let(:invalid_attributes) do
-    skip('Add a hash of attributes invalid for your model')
+    {
+      title: nil,
+      body: nil,
+      author: nil
+    }
   end
 
   describe 'GET /index' do
@@ -87,15 +95,22 @@ RSpec.describe '/articles', type: :request do
 
   describe 'PATCH /update' do
     context 'with valid parameters' do
+      let(:title) { Faker::Lorem.sentence(word_count: 7).capitalize }
+      let(:body) { Faker::Lorem.paragraphs(number: 8, supplemental: true).join("\n\n") }
+
       let(:new_attributes) do
-        skip('Add a hash of attributes valid for your model')
+        {
+          title:,
+          body:
+        }
       end
 
-      it 'updates the requested article' do
+      it 'updates the requested article' do # rubocop:disable RSpec/MultipleExpectations
         article = Article.create! valid_attributes
         patch article_url(article), params: { article: new_attributes }
         article.reload
-        skip('Add assertions for updated state')
+        expect(article.title).to eq(title)
+        expect(article.body).to eq(body)
       end
 
       it 'redirects to the article' do
