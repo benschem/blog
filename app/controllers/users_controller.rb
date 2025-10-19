@@ -1,0 +1,27 @@
+# frozen_string_literal: true
+
+class UsersController < ApplicationController
+  allow_unauthenticated_access only: [:create]
+  wrap_parameters :user, include: User.attribute_names + %i[password password_confirmation]
+
+  def create
+    @user = User.new(create_user_params)
+
+    if @user.save!
+      start_new_session_for(@user)
+      UserMailer.verify_email_address(@user).deliver_later
+
+      # TODO: redirect somewhere else
+      redirect_to root_path, notice: 'Signed in successfully' # rubocop:disable Rails/I18nLocaleTexts
+    else
+      # TODO: redirect somewhere else
+      redirect_to root_path, alert: 'Failed to create user' # rubocop:disable Rails/I18nLocaleTexts
+    end
+  end
+
+  private
+
+  def create_user_params
+    params.expect(user: %i[email_address password password_confirmation])
+  end
+end
