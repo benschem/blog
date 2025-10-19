@@ -6,36 +6,19 @@
   --surface: #f4f8fb;
   --error: #f2545b;
   --on-primary: #0d1821;
-  --on-secondary: #0d1821;
+  --on-secondary: #f4f8fb;
   --on-background: #0d1821;
   --on-surface: #0d1821;
   --on-error: #f4f8fb;
 
-  /* Shadows */
-  --shadow-color: 220 3% 15%;
-  --shadow-strength: 1%;
-  --shadow-md: 0 -2px 5px 0 hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
-    0 1px 1px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
-    0 2px 2px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
-    0 5px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 4%)),
-    0 9px 9px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
-    0 16px 16px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 6%));
-  --shadow-lg: 0 -1px 2px 0 hsl(var(--shadow-color) / calc(var(--shadow-strength) + 2%)),
-    0 2px 1px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
-    0 5px 5px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 3%)),
-    0 10px 10px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 4%)),
-    0 20px 20px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 5%)),
-    0 40px 40px -2px hsl(var(--shadow-color) / calc(var(--shadow-strength) + 7%));
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
   --rounded-md: 1rem;
   --rounded-full: calc(infinity * 1px);
 }
 @media (prefers-color-scheme: dark) {
-  :where(html) {
-    --shadow-color: 220 40% 2%;
-    --shadow-strength: 25%;
-  }
   :root {
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.9), 0 4px 6px -4px rgb(0 0 0 / 0.9);
     --primary: #00a5e0;
     --secondary: #17b890;
     --surface: #0c151d;

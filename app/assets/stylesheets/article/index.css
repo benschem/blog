@@ -18,8 +18,13 @@
   margin-block-end: 1em;
 }
 
+.side-title p {
+  max-width: 80ch;
+  margin-block-end: 1em;
+}
+
 .side-title .buttons {
-  margin-block-start: 2rem;
+  margin-block-start: 4rem;
   display: flex;
   gap: 1rem;
   justify-content: center;

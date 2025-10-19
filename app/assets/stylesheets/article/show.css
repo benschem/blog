@@ -34,4 +34,6 @@
   max-width: 80ch;
   background-color: var(--background);
   border-radius: var(--rounded-md);
+  /* border: 1px solid var(--primary); */
+  box-shadow: var(--shadow-lg);
 }

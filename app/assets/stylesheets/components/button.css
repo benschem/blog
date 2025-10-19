@@ -18,7 +18,7 @@ button {
   max-width: max-content;
   font-family: "PT Sans";
   font-weight: 700;
-  background-color: var(--secondary);
+  background-color: var(--primary);
   color: var(--on-secondary);
   padding: var(--btn-padding);
   border-radius: var(--btn-rounding);
