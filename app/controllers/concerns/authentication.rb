@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Rails 8 auth generator
 module Authentication
   extend ActiveSupport::Concern
 
