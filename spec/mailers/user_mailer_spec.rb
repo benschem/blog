@@ -2,10 +2,10 @@
 
 require 'rails_helper'
 
-RSpec.describe UsersMailer, type: :mailer do
+RSpec.describe UserMailer, type: :mailer do
   let(:user) { create(:user) }
 
-  describe '#confirm_email' do
+  describe '#verify_email_address' do
     subject(:mail) { described_class.confirm_email(user) }
 
     describe 'the email headers' do
