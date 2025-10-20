@@ -4,7 +4,7 @@
   </h1>
   <header>
     <address class="article-author">
-      <strong>By <a rel="author" href="/author/ben-schembri">
+      <strong><a rel="author" href="/author/ben-schembri">
         <%= article.author.name %>
       </a></strong>
     </address>
@@ -14,7 +14,7 @@
       </time>
     <% else %>
       <time class="article-date" datetime="<% article.updated_at.to_s %>">
-        Last updated <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
+        <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
       </time>
     <% end %>
   </header>

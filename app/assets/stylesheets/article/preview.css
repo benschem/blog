@@ -3,9 +3,7 @@
   min-width: 300px;
   padding: 2rem;
   background-color: var(--background);
-  background-image: url("/nnnoise.svg");
   border-radius: var(--rounded-md);
-  /* border: 1px solid var(--primary); */
   box-shadow: var(--shadow-lg);
   transition: all 0.25s ease-out;
 }

@@ -1,8 +1,8 @@
 :root {
   /* Color theme */
-  --primary: #00a5e0;
-  --secondary: #17b890;
-  --background: #dbebf2;
+  --primary: hsl(196, 100%, 34%);
+  --secondary: hsl(165, 78%, 34%);
+  --background: #f1f8fa;
   --surface: #f4f8fb;
   --error: #f2545b;
   --on-primary: #0d1821;
@@ -21,8 +21,8 @@
   :root {
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.9), 0 4px 6px -4px rgb(0 0 0 / 0.9);
     --shadow-xl: 0 12px 27px -5px rgb(0 0 0 / 0.9), 0 8px 10px -6px rgb(0 0 0 / 0.9);
-    --primary: #00a5e0;
-    --secondary: #17b890;
+    --primary: hsl(196, 100%, 44%);
+    --secondary: hsl(165, 78%, 44%);
     --surface: #0c151d;
     --background: #060a0e;
     --error: #f2545b;

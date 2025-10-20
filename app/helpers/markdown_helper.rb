@@ -25,7 +25,7 @@ module MarkdownHelper
     markdown.render(markdown_text).html_safe # rubocop:disable Rails/OutputSafety
   end
 
-  def contents(text)
+  def headings_from(text)
     toc_renderer = Redcarpet::Render::HTML_TOC.new(nesting_level: 1..3) # Render H1 to H3 headers
     markdown = Redcarpet::Markdown.new(toc_renderer)
     markdown.render(text).html_safe # rubocop:disable Rails/OutputSafety

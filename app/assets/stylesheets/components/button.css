@@ -18,8 +18,6 @@ button {
   max-width: max-content;
   font-family: "PT Sans";
   font-weight: 700;
-  background-color: var(--primary);
-  color: var(--on-secondary);
   padding: var(--btn-padding);
   border-radius: var(--btn-rounding);
   text-decoration: none;
@@ -28,4 +26,12 @@ button {
 .btn:focus {
   transition: filter 0.3ms ease;
   filter: brightness(90%);
+}
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+.btn-secondary {
+  background-color: var(--secondary);
+  color: var(--on-secondary);
 }
