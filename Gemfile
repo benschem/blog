@@ -64,7 +64,7 @@ group :development, :test do
   gem 'rubocop-rspec_rails', '~> 2.31'
 
   # rubocop-performance [https://github.com/rubocop/rubocop-performance]
-  gem 'rubocop-performance', '~> 1.25'
+  gem 'rubocop-performance', '~> 1.26'
 
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
   gem 'debug', platforms: %i[mri windows], require: 'debug/prelude'
