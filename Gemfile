@@ -94,6 +94,9 @@ end
 group :development do
   # Use console on exceptions pages [https://github.com/rails/web-console]
   gem 'web-console'
+
+  # Adds annotations to models and route files [https://github.com/drwl/annotaterb]
+  gem 'annotaterb'
 end
 
 # Markdown forrmatting [https://github.com/vmg/redcarpet]
