@@ -3,7 +3,7 @@
 require 'rails_helper'
 
 RSpec.describe Session, type: :model do
-  subject(:session) { build(:session) }
+  subject(:session) { described_class.new } # TODO: Proabbly needs a user
 
   describe 'associations' do
     it { is_expected.to belong_to(:user) }
