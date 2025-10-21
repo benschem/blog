@@ -1,0 +1,12 @@
+<div class="sidebar-preview">
+  <%= link_to article, id: dom_id(article) do %>
+    <h3>
+      <%= article.title %>
+    </h3>
+  <% end %>
+  <%= link_to article, id: dom_id(article) do %>
+  <p class="article-body">
+    <%= article.excerpt %>
+  </p>
+  <% end %>
+</div>

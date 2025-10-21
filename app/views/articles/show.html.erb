@@ -6,4 +6,10 @@
   <div class="article-bg">
     <%= render @article %>
   </div>
+  <div class="article-similar">
+    <h2>You might also like...</h2>
+    <% @similar_articles.each do |article| %>
+      <%= render "sidebar_preview", article: article %>
+    <% end %>
+  </div>
 </div>
