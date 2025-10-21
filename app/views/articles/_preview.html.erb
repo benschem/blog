@@ -3,22 +3,22 @@
     <h2>
       <%= article.title %>
     </h2>
-    <header>
   <% end %>
-  <address class="article-author">
-    <strong><a rel="author" href="/author/ben-schembri">
-      <%= article.author.name %>
-    </a></strong>
-  </address>
-  <% if article.published_at.present? %>
-    <time class="article-date" datetime="<% article.published_at.to_s %>">
-      <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
-    </time>
-  <% else %>
-    <time class="article-date" datetime="<% article.updated_at.to_s %>">
-      <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
-    </time>
-  <% end %>
+  <header>
+    <address class="article-author">
+      <strong><a rel="author" href="/author/ben-schembri">
+        <%= article.author.name %>
+      </a></strong>
+    </address>
+    <% if article.published_at.present? %>
+      <time class="article-date" datetime="<% article.published_at.to_s %>">
+        <%= article.published_at.to_date.to_formatted_s :long_ordinal %>
+      </time>
+    <% else %>
+      <time class="article-date" datetime="<% article.updated_at.to_s %>">
+        <%= article.updated_at.to_date.to_formatted_s :long_ordinal %>
+      </time>
+    <% end %>
   </header>
   <%= link_to article, id: dom_id(article) do %>
   <p class="article-body">
