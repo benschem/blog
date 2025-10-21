@@ -1,6 +1,24 @@
 # frozen_string_literal: true
 
 # Users can be authors, commentors and subscribers
+# == Schema Information
+#
+# Table name: users
+#
+#  id                   :integer          not null, primary key
+#  email_address        :string           not null, uniquely indexed
+#  name                 :string           not null
+#  password_digest      :string           not null
+#  verification_sent_at :datetime
+#  verified             :boolean          default(FALSE), not null
+#  verified_at          :datetime
+#  created_at           :datetime         not null
+#  updated_at           :datetime         not null
+#
+# Indexes
+#
+#  index_users_on_email_address  (email_address) UNIQUE
+#
 class User < ApplicationRecord
   include EmailAddressVerification
 
