@@ -10,7 +10,9 @@ class ArticlesController < ApplicationController
   end
 
   # GET /articles/1
-  def show; end
+  def show
+    @similar_articles = Article.order('RANDOM()').limit(3)
+  end
 
   # GET /articles/new
   def new
