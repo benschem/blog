@@ -29,13 +29,13 @@
 
 .article ul {
   list-style-type: disc;
-  margin-inline-start: 1rem;
+  margin-inline-start: 2rem;
   margin-block-end: 2em;
 }
 
 .article ol {
   list-style-type: decimal;
-  margin-inline: 1rem;
+  margin-inline: 2rem;
   margin-block-end: 2em;
 }
 

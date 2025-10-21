@@ -1,6 +1,6 @@
 .navbar {
   position: relative;
-  padding: 1rem;
+  /* padding: 1rem; */
   border-bottom: thin solid var(--primary);
   display: flex;
   justify-content: space-between;
@@ -13,6 +13,7 @@
 .navbar svg {
   /* margin-inline-end: 20rem; */
   position: absolute;
+  width: 100%
   left: -0px;
   z-index: 1;
   opacity: 50%;
@@ -20,6 +21,7 @@
 }
 
 .navbar .logo {
+  padding-inline-start: 1rem;
   text-decoration: none;
 }
 
@@ -27,21 +29,15 @@
   filter: brightness(100%);
   font-family: "Righteous" !important;
   color: var(--primary) !important;
-  /* color: var(--on-primary); */
   position: relative;
   font-weight: 700;
   font-size: 1.4rem;
   z-index: 2;
   text-shadow: 2px 2px 2px var(--background);
-  /* text-shadow: -2px 0px 0px white, 0px 2px 0px white, 2px 0px 0px white; */
 }
-/* @media (prefers-color-scheme: dark) {
-  .navbar .logo p {
-    text-shadow: -1px 1px 0px rgba(255, 255, 255, 1);
-  }
-} */
 
 .navbar ul {
+  padding: 1rem;
   z-index: 2;
   max-width: max-content;
   display: flex;
