@@ -1,8 +1,11 @@
 # frozen_string_literal: true
 
 Rails.application.routes.draw do
-  resource :session
+  # Authenticatioin routes
+  resources :users, only: %i[new create]
+  resource :session, only: %i[new create destroy]
   resources :passwords, param: :token
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   resources :articles, only: %i[index show]
 

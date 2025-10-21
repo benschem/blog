@@ -23,8 +23,9 @@
     <%= javascript_importmap_tags %>
   </head>
 
-  <%= render partial: 'partials/navbar' %>
+  <%= render partial: 'shared/navbar' %>
   <body>
     <%= yield %>
+    <%= render 'shared/flashes' %>
   </body>
 </html>

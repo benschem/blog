@@ -1,0 +1,15 @@
+<div class="panel">
+  <%= form_with model: @user, url: users_path, local: true do |form| %>
+    <%= form.text_field :name,
+          required: true,
+          placeholder: "Enter your name" %>
+    <%= form.email_field :email_address,
+          required: true,
+          placeholder: "Enter your email address" %>
+    <%= form.password_field :password,
+          required: true,
+          placeholder: "Enter your password",
+          maxlength: 72 %>
+    <%= form.submit "Sign Up" %>
+  <% end %>
+</div>

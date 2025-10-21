@@ -33,9 +33,13 @@
       <% end %>
       <li>
         <% if authenticated? %>
-          <%= button_to "Sign Out", session_path, method: :delete, class: "btn btn-secondary"  %>
+          <%= button_to "Sign Out", session_path,
+                  method: :delete,
+                  class: "btn btn-secondary",
+                  data: { turbo: false }  %>
         <% else %>
-          <%= button_to "Sign In", new_session_path, class: "btn btn-secondary" %>
+          <%= link_to "Sign In", new_session_path,
+                  class: "btn btn-secondary" %>
         <% end %>
       </li>
     </ul>

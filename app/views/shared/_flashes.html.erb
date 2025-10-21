@@ -1,0 +1,27 @@
+<turbo-frame id="flash">
+  <% flash.each do |type, message| %>
+    <%# normalize Rails default types to notice/alert %>
+    <% flash_type = case type.to_s %>
+      <% when "notice" then "notice" %>
+      <% when "alert"  then "alert"  %>
+      <% else "notice" %>
+    <% end %>
+
+    <div
+      class="flash flash--<%= flash_type %>"
+      role="<%= flash_type == 'alert' ? 'alert' : 'status' %>"
+      aria-live="<%= flash_type == 'alert' ? 'assertive' : 'polite' %>"
+      data-flash
+      tabindex="-1"
+    >
+      <div class="flash__content">
+        <p class="flash__message">
+          <%= message %>
+        </p>
+        <button type="button" class="flash__close" aria-label="Dismiss" data-flash-dismiss>
+          ×
+        </button>
+      </div>
+    </div>
+  <% end %>
+</turbo-frame>

@@ -4,6 +4,10 @@ class UsersController < ApplicationController
   allow_unauthenticated_access only: [:create]
   wrap_parameters :user, include: User.attribute_names + %i[password password_confirmation]
 
+  def new
+    @form_partial = 'users/form'
+  end
+
   def create
     @user = User.new(create_user_params)
 

@@ -1,0 +1,84 @@
+.sign-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.sign-in .panel {
+  background-color: var(--background);
+  color: var(--on-background);
+  border-radius: 0.75rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 380px;
+  padding: 2rem 2.5rem;
+}
+
+.sign-in form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sign-in input[type="email"],
+.sign-in input[type="password"] {
+  width: 100%;
+  font-size: 1rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #ccc;
+  border-radius: 0.5rem;
+  background-color: var(--background);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+  color: var(--on-background);
+}
+
+/* Remove yellow autofill background in Chrome/Safari */
+.sign-in input[type="email"]:-webkit-autofill,
+.sign-in input[type="password"]:-webkit-autofill {
+  box-shadow: 0 0 0px 1000px var(--background) inset;
+  -webkit-text-fill-color: var(--on-background);
+  transition: background-color 5000s ease-in-out 0s; /* suppress flicker */
+}
+
+/* On focus */
+.sign-in input[type="email"]:focus,
+.sign-in input[type="password"]:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: var(--background);
+  box-shadow:
+    0 0 0 3px color-mix(in srgb, var(--primary) 25%, transparent),
+    0 0 0px 1000px var(--background) inset; /* preserve autofill override */
+}
+
+
+/* Button */
+.sign-in input[type="submit"] {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.75rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.sign-in input[type="submit"]:hover {
+  background-color: color-mix(in srgb, var(--primary) 90%, black);
+}
+
+.sign-in input[type="submit"]:active {
+  transform: scale(0.98);
+}
+
+/* Forgot password link */
+.sign-in a {
+  color: var(--primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+  display: inline-bl

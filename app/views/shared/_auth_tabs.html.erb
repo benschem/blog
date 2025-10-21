@@ -1,0 +1,12 @@
+<div class="sign-in">
+  <div class="auth-tabs">
+    <%= link_to "Sign In", new_session_path,
+        class: "auth-tab #{'is-active' if current_page?(new_session_path)}" %>
+    <%= link_to "Sign Up", new_user_path,
+        class: "auth-tab #{'is-active' if current_page?(new_user_path)}" %>
+  </div>
+
+  <turbo-frame id="auth-frame">
+    <%= render @form_partial %>
+  </turbo-frame>
+</div>
