@@ -3,26 +3,42 @@
 require 'rails_helper'
 
 RSpec.describe Current, type: :model do
-  subject(:current) { described_class.new }
+  subject(:current) { described_class }
 
-  it 'has a session attribute' do
-    expect(described_class.new).to respond_to(:session)
+  describe '#session' do
+    it 'has a session attribute' do
+      expect(current).to respond_to(:session)
+    end
   end
 
-  describe 'delegations' do
-    it { is_expected.to delegate_method(:user).to(:session).allow_nil }
-  end
+  describe '#user' do
+    context 'when session is nil' do
+      let(:session) { nil }
 
-  it "returns the session's user when present" do
-    user = instance_double(User)
-    session = instance_double(Session, user: user)
-    model = described_class.new(session: session)
+      it 'returns nil' do
+        expect(current.user).to be_nil
+      end
+    end
 
-    expect(model.user).to eq(user)
-  end
+    context 'when session exists without a user' do
+      let(:session) { build(:session, user: nil) }
 
-  it 'returns nil when session is nil' do
-    model = described_class.new(session: nil)
-    expect(model.user).to be_nil
+      before { current.session = session }
+
+      it 'returns nil' do
+        expect(current.user).to be_nil
+      end
+    end
+
+    context 'when session exists with a user' do
+      let(:session) { build(:session, user: user) }
+      let(:user) { build(:user) }
+
+      before { current.session = session }
+
+      it "returns the session's user" do
+        expect(current.user).to eq(user)
+      end
+    end
   end
 end
