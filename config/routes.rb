@@ -5,6 +5,7 @@ Rails.application.routes.draw do
   resources :users, only: %i[new create]
   resource :session, only: %i[new create destroy]
   resources :passwords, param: :token
+  resources :email_address_verifications, only: [:show], param: :token do
 
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
   resources :articles, only: %i[index show]

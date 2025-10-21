@@ -6,10 +6,10 @@ RSpec.describe UserMailer, type: :mailer do
   let(:user) { create(:user) }
 
   describe '#verify_email_address' do
-    subject(:mail) { described_class.confirm_email(user) }
+    subject(:mail) { described_class.verify_email_address(user) }
 
     describe 'the email headers' do
-      let(:email_subject) { 'Confirm your email address' }
+      let(:email_subject) { 'Please verify your email address' }
       let(:app_email_address) { 'no-reply@afterthebootcamp.dev' }
 
       it 'includes the email subject' do
@@ -26,7 +26,7 @@ RSpec.describe UserMailer, type: :mailer do
     end
 
     describe 'the email body' do
-      let(:email_body_text) { 'confirm your email address' }
+      let(:email_body_text) { 'verify your email address' }
 
       it 'includes explanatory text' do
         expect(mail.body.encoded).to include(email_body_text)

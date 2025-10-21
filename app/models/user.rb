@@ -13,11 +13,47 @@ class User < ApplicationRecord
   normalizes :email_address, with: ->(e) { e.strip.downcase }
   normalizes :name, with: ->(n) { n.strip.squeeze(' ') }
 
-  validates :name,
-            presence: true,
-            length: { minimum: 2, maximum: 70 },
-            format: {
-              with: /\A[\p{L}\p{M}\s'.-]+\z/,
-              message: 'can only include letters, spaces, hyphens, apostrophes, and periods' # rubocop:disable Rails/I18nLocaleTexts
-            }
+  validates :name,  presence: true,
+                    length: { minimum: 2, maximum: 70 },
+                    format: {
+                      with: /\A[\p{L}\p{M}\s'.-]+\z/,
+                      message: 'can only include letters, spaces, hyphens, apostrophes, and periods' # rubocop:disable Rails/I18nLocaleTexts
+                    }
+
+  validates :email, presence: true,
+                    uniqueness: { case_insensitive: true },
+                    format: { with: URI::MailTo::EMAIL_REGEXP, message: 'is not a valid email format' } # rubocop:disable Rails/I18nLocaleTexts
+
+  after_commit :require_email_address_verification, if: :new_user_or_email_address_updated?
+
+  scope :too_long_without_verifying, -> { where(verified_at: nil).where(verification_sent_at: ...7.days.ago) }
+  # TODO: implement periodic clean up job -> User.too_long_without_verifying.destroy_all!
+  # Not urgent because users can reclaim unverified email addresses -> see controller
+
+  def verify!
+    update!(verified_at: Time.current)
+  end
+
+  def verified?
+    verified_at.present?
+  end
+
+  def unverified?
+    verified_at.nil?
+  end
+
+  def verification_expired?
+    verification_sent_at < 2.days.ago
+  end
+
+  private
+
+  def new_user_or_email_address_updated?
+    persisted? == false || saved_change_to_email_address?
+  end
+
+  def require_email_address_verification
+    update!(verified_at: nil)
+    UserMailer.verify_email_address(self).deliver_later
+  end
 end

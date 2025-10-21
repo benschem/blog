@@ -9,8 +9,10 @@ class UsersController < ApplicationController
   end
 
   def create
-    @user = User.new(create_user_params)
+    existing_user = User.find_by(email_address: create_user_params[:email_address])
+    existing_user.destroy if existing_user&.unverified? && existing_user.verification_expired?
 
+    @user = User.new(create_user_params)
     if @user.save!
       start_new_session_for(@user)
       UserMailer.verify_email_address(@user).deliver_later
