@@ -38,9 +38,9 @@ class User < ApplicationRecord
                       message: 'can only include letters, spaces, hyphens, apostrophes, and periods' # rubocop:disable Rails/I18nLocaleTexts
                     }
 
-  validates :email, presence: true,
-                    uniqueness: { case_insensitive: true },
-                    format: { with: URI::MailTo::EMAIL_REGEXP, message: 'is not a valid email format' } # rubocop:disable Rails/I18nLocaleTexts
+  validates :email_address, presence: true,
+                            uniqueness: { case_insensitive: true },
+                            format: { with: URI::MailTo::EMAIL_REGEXP, message: 'is not a valid email format' } # rubocop:disable Rails/I18nLocaleTexts
 
   after_commit :require_email_address_verification, if: :new_user_or_email_address_updated?
 
