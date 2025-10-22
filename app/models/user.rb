@@ -49,6 +49,8 @@ class User < ApplicationRecord
   # Not urgent because users can reclaim unverified email addresses -> see controller
 
   def verify!
+    return false if verification_expired? || verified?
+
     update!(verified_at: Time.current)
   end
 
@@ -60,11 +62,14 @@ class User < ApplicationRecord
     verified_at.nil?
   end
 
-  def verification_expired?
-    verification_sent_at < 2.days.ago
-  end
-
   private
+
+  def verification_expired?
+    return false unless verification_sent_at
+
+    expires_at = verification_sent_at + EmailAddressVerification::TOKEN_EXPIRES_IN
+    Time.current < expires_at
+  end
 
   def new_user_or_email_address_updated?
     persisted? == false || saved_change_to_email_address?
