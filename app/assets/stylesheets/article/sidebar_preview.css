@@ -2,8 +2,12 @@
   display: block;
   min-width: 300px;
   padding: 2rem;
-  background-color: var(--surface);
-  border-bottom: 1px solid var(--primary);
+  transition: all 0.25s ease-out;
+  filter: brightness(80%);
+}
+
+.sidebar-preview:hover {
+  filter: brightness(100%);
 }
 
 .sidebar-preview a {
@@ -13,19 +17,4 @@
 
 .sidebar-preview a:visited {
   color: unset;
-}
-
-.sidebar-preview h3 {
-  font-size: 1rem;
-  margin-block-end: 0.5em;
-}
-
-.sidebar-preview p {
-  font-size: 0.8rem;
-}
-
-.sidebar-preview header {
-  font-size: 0.8rem;
-  margin-block-start: 1em;
-  margin-block-end: 1em;
 }
