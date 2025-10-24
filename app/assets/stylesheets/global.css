@@ -22,7 +22,7 @@ h6 {
   color: var(--on-background);
   font-family: "Cabin";
   cursor: default;
-  letter-spacing: -1px;
+  letter-spacing: 0px;
 }
 
 h1 {
@@ -46,7 +46,7 @@ p {
   font-size: 1.2rem;
   filter: brightness(80%);
   cursor: default;
-  letter-spacing: -1px;
+  letter-spacing: 0px;
 }
 
 time {
