@@ -46,7 +46,7 @@ gem 'thruster', require: false
 
 group :development, :test do
   # A Ruby static code analyzer and formatter, based on the community Ruby style guide [https://github.com/rubocop/rubocop]
-  gem 'rubocop', '~> 1.78'
+  gem 'rubocop', '~> 1.81'
 
   # rubocop-capybara [https://rubygems.org/gems/rubocop-capybara]
   gem 'rubocop-capybara', '~> 2.22'
