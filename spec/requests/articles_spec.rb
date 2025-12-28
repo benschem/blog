@@ -14,10 +14,7 @@ require 'rails_helper'
 # of tools you can use to make these specs even more expressive, but we're
 # sticking to rails and rspec-rails APIs to keep things simple and stable.
 
-RSpec.describe '/articles', type: :request do
-  # This should return the minimal set of attributes required to create a valid
-  # Article. As you add validations to Article, be sure to
-  # adjust the attributes here as well.
+RSpec.describe 'Articles', type: :request do
   let(:valid_attributes) do
     {
       title: Faker::Lorem.sentence(word_count: 7).capitalize,
@@ -25,7 +22,6 @@ RSpec.describe '/articles', type: :request do
       author: build(:user)
     }
   end
-
   let(:invalid_attributes) do
     {
       title: nil,
@@ -33,48 +29,49 @@ RSpec.describe '/articles', type: :request do
       author: nil
     }
   end
+  let(:valid_article) { create(:article) }
 
   describe 'GET /index' do
+    before { get articles_url }
+
     it 'renders a successful response' do
-      Article.create! valid_attributes
-      get articles_url
       expect(response).to be_successful
     end
   end
 
   describe 'GET /show' do
+    before { get article_url(valid_article) }
+
     it 'renders a successful response' do
-      article = Article.create! valid_attributes
-      get article_url(article)
       expect(response).to be_successful
     end
   end
 
   describe 'GET /new' do
+    before { get new_article_url }
+
     it 'renders a successful response' do
-      get new_article_url
       expect(response).to be_successful
     end
   end
 
   describe 'GET /edit' do
+    before { get edit_article_url(valid_article) }
+
     it 'renders a successful response' do
-      article = Article.create! valid_attributes
-      get edit_article_url(article)
       expect(response).to be_successful
     end
   end
 
   describe 'POST /create' do
     context 'with valid parameters' do
+      let(:request) { post articles_url, params: { article: valid_attributes } }
+
       it 'creates a new Article' do
-        expect do
-          post articles_url, params: { article: valid_attributes }
-        end.to change(Article, :count).by(1)
+        expect { request }.to change(Article, :count).by(1)
       end
 
       it 'redirects to the created article' do
-        post articles_url, params: { article: valid_attributes }
         expect(response).to redirect_to(article_url(Article.last))
       end
     end

@@ -1,23 +1,23 @@
 .navbar {
   position: relative;
-  /* padding: 1rem; */
   border-bottom: thin solid var(--primary);
   display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
   justify-content: space-between;
   align-items: center;
   background-color: var(--background);
   background-image: url("/nnnoise.svg");
   overflow: hidden;
+  padding-block-start: 1rem;
 }
 
 .navbar svg {
-  /* margin-inline-end: 20rem; */
   position: absolute;
-  width: 100%
-  left: -0px;
+  width: 100%;
+  left: 0px;
   z-index: 1;
   opacity: 50%;
-  /* transform: rotate(4deg); */
 }
 
 .navbar .logo {
@@ -40,12 +40,13 @@
 }
 
 .navbar ul {
-  padding: 1rem;
+  padding: 0.5rem;
   z-index: 2;
   max-width: max-content;
   display: flex;
   align-items: center;
   gap: 1rem;
+  margin-inline-start: 1rem;
 }
 
 .navbar .navlink {
@@ -61,4 +62,7 @@
 
 .navbar ul a:hover {
   text-decoration-color: var(--primary);
+}
+.navbar .btn {
+  margin-inline: 1rem;
 }

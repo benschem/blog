@@ -57,6 +57,6 @@ class ArticlesController < ApplicationController
 
   # Only allow a list of trusted parameters through.
   def article_params
-    params.expect(article: %i[title body status published_at])
+    params.expect(article: %i[title body status published_at author_id])
   end
 end

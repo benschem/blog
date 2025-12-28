@@ -23,6 +23,7 @@ h6 {
   font-family: "Cabin";
   cursor: default;
   letter-spacing: 0px;
+  max-width: 40ch;
 }
 
 h1 {
@@ -38,6 +39,25 @@ h2 {
 span {
   color: var(--primary);
   cursor: default;
+
+  background: #007fad;
+  background: linear-gradient(to right, #007fad 0%, #139a79 100%);
+  background-size: 400% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientAnimation 2s linear infinite;
+}
+
+@keyframes gradientAnimation {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
 }
 
 p {
@@ -47,11 +67,13 @@ p {
   filter: brightness(80%);
   cursor: default;
   letter-spacing: 0px;
+  max-width: 100ch;
+  text-wrap: pretty;
 }
 
 time {
   color: var(--secondary);
-  filter: brightness(95%);
+  filter: brightness(90%);
   font-family: "Cabin";
   font-weight: 400;
   cursor: default;

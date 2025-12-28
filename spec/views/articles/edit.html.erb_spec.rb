@@ -5,9 +5,9 @@ require 'rails_helper'
 RSpec.describe 'articles/edit', type: :view do
   let(:article) do
     Article.create!(
-      title: 'MyString',
-      body: 'MyText',
-      status: 1
+      title: 'Title',
+      body: 'Body',
+      status: :draft
     )
   end
 

@@ -2,7 +2,7 @@
 
 require 'rails_helper'
 
-RSpec.describe '/passwords', type: :request do
+RSpec.describe 'Passwords', type: :request do
   describe 'GET /index' do
     pending "add some examples (or delete) #{__FILE__}"
   end

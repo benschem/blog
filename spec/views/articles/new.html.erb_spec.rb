@@ -5,9 +5,9 @@ require 'rails_helper'
 RSpec.describe 'articles/new', type: :view do
   before do
     assign(:article, Article.new(
-                       title: 'MyString',
-                       body: 'MyText',
-                       status: 1
+                       title: 'Title',
+                       body: 'Body',
+                       status: :draft
                      ))
   end
 

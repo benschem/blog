@@ -1,30 +1,28 @@
-.side-by-side {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+.articles-index {
+  display: flex;
+  flex-direction: column;
 }
 
-.side-title {
-  position: sticky;
-  top: 0;
-  max-height: 100vh;
+.main-title {
+  align-self: center;
+  min-height: 40svh;
+  max-width: 65rem;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 4rem;
-  border-right: thin solid var(--primary);
 }
 
-.side-title h1 {
+.main-title h1 {
   margin-block-end: 1em;
 }
 
-.side-title p {
-  max-width: 80ch;
+.main-title p {
   margin-block-end: 1em;
 }
 
-.side-title .buttons {
-  margin-block-start: 2rem;
+.main-title .buttons {
+  margin-block-start: 4rem;
   display: flex;
   gap: 1rem;
   justify-content: center;
@@ -32,10 +30,8 @@
 }
 
 .article-previews {
-  padding: 4rem;
+  background-color: var(--background);
   display: grid;
-  grid-template-columns: repeat(auto-fit);
-  gap: 4rem;
-  align-items: center;
-  margin-block-start: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(20em, 1fr));
+  gap: 1rem;
 }

@@ -1,11 +1,12 @@
 # frozen_string_literal: true
 
 class UsersController < ApplicationController
-  allow_unauthenticated_access only: [:create]
+  allow_unauthenticated_access only: %i[new create]
   wrap_parameters :user, include: User.attribute_names + %i[password password_confirmation]
 
   def new
     @form_partial = 'users/form'
+    @user = User.new
   end
 
   def create
@@ -28,6 +29,6 @@ class UsersController < ApplicationController
   private
 
   def create_user_params
-    params.expect(user: %i[email_address password password_confirmation])
+    params.expect(user: %i[name email_address password password_confirmation])
   end
 end

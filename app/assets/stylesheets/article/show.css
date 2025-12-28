@@ -29,7 +29,7 @@
 }
 
 .article-bg {
-  max-width: 80ch;
+  max-width: max-content;
   background-color: var(--background);
   box-shadow: var(--shadow-lg);
   z-index: 1;

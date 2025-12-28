@@ -6,8 +6,8 @@ RSpec.describe 'articles/show', type: :view do
   before do
     assign(:article, Article.create!(
                        title: 'Title',
-                       body: 'MyText',
-                       status: 2
+                       body: 'Body',
+                       status: :draft
                      ))
   end
 
@@ -15,6 +15,6 @@ RSpec.describe 'articles/show', type: :view do
     render
     expect(rendered).to match(/Title/)
     expect(rendered).to match(/MyText/)
-    expect(rendered).to match(/2/)
+    expect(rendered).to match(/draft/)
   end
 end

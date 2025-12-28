@@ -1,7 +1,7 @@
 <div class="preview">
   <%= link_to article, id: dom_id(article) do %>
     <h2>
-      <%= article.title %>
+      <%= article.title.truncate(115) %>
     </h2>
   <% end %>
   <header>

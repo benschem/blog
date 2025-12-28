@@ -76,7 +76,6 @@ ActiveRecord::Schema[8.0].define(version: 2025_10_21_112157) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "name", null: false
-    t.boolean "verified", default: false, null: false
     t.datetime "verified_at"
     t.datetime "verification_sent_at"
     t.index ["email_address"], name: "index_users_on_email_address", unique: true

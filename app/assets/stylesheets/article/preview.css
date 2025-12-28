@@ -1,21 +1,18 @@
 .preview {
   display: block;
-  min-width: 300px;
+  min-width: min-content;
+  max-width: max-content;
   padding: 2rem;
-  background-color: var(--background);
-  border-radius: var(--rounded-md);
-  box-shadow: var(--shadow-lg);
   transition: all 0.25s ease-out;
+  filter: brightness(90%);
 }
 
 .preview:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-xl);
+  filter: brightness(100%);
 }
 
 .preview:active {
   transform: translateY(1px);
-  box-shadow: var(--shadow-lg);
 }
 
 .preview a {

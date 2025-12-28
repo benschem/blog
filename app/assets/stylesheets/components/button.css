@@ -4,9 +4,10 @@
 }
 
 button {
-  max-width: fit-content;
   display: block;
-  max-width: max-content;
+  max-width: fit-content;
+  min-width: max-content;
+  text-wrap: no-wrap;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent; /* no outline on press on mobile */
@@ -24,7 +25,7 @@ button {
 }
 .btn:hover,
 .btn:focus {
-  transition: filter 0.3ms ease;
+  transition: filter 0.3s ease;
   filter: brightness(90%);
 }
 .btn-primary {
@@ -42,4 +43,7 @@ button {
 .btn-secondary:hover,
 .btn-secondary:focus {
   color: var(--on-secondary);
+}
+.btn-lg {
+  font-size: 1.2rem;
 }

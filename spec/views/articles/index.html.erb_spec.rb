@@ -7,13 +7,13 @@ RSpec.describe 'articles/index', type: :view do
     assign(:articles, [
              Article.create!(
                title: 'Title',
-               body: 'MyText',
-               status: 2
+               body: 'Body',
+               status: :draft
              ),
              Article.create!(
                title: 'Title',
-               body: 'MyText',
-               status: 2
+               body: 'Body',
+               status: :draft
              )
            ])
   end
